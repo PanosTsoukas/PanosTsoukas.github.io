@@ -45,6 +45,7 @@ function onScroll() {
   const s = clamp(scrollY / innerHeight, 0, 1);
   root.style.setProperty('--s', s.toFixed(3));
   nav.classList.toggle('scrolled', scrollY > 24);
+  nav.classList.toggle('past-hero', scrollY > innerHeight * 0.55);
   const max = root.scrollHeight - innerHeight;
   bar.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max, 0, 1) : 0})`;
 }

@@ -313,7 +313,7 @@ function initScene(renderer) {
   }
   // Sun across the day: morning in the hero, high at midday, setting at the contact section.
   const sunElev = (p) => (p < 0.5 ? lerp(0.15, 0.44, smooth(0, 0.5, p)) : lerp(0.44, 0.012, smooth(0.5, 1, p)));
-  const sunAz = (p) => lerp(0.12, -0.42, smooth(0.02, 1, p));
+  const sunAz = (p) => lerp(small ? 0.12 : 0.24, -0.42, smooth(0.02, 1, p));
 
   const camFrom = new THREE.Vector3(10, 34, 78);
   const lookFrom = new THREE.Vector3(0, 8, -40);

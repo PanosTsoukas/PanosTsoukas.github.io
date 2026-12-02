@@ -59,7 +59,7 @@ strong { font-weight: 600; color: var(--ink); }
 .shade {
   position: fixed; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(3, 6, 14, 0.78) 0%, rgba(3, 6, 14, 0.45) 34%, rgba(3, 6, 14, 0) 62%),
+    linear-gradient(90deg, rgba(3, 6, 14, 0.8) 0%, rgba(3, 6, 14, 0.55) 38%, rgba(3, 6, 14, 0) 68%),
     linear-gradient(0deg, rgba(3, 6, 14, 0.7) 0%, rgba(3, 6, 14, 0) 30%),
     linear-gradient(180deg, rgba(3, 6, 14, 0.65) 0%, rgba(3, 6, 14, 0) 22%);
   opacity: calc(1 - var(--s) * 0.55);
@@ -98,7 +98,13 @@ strong { font-weight: 600; color: var(--ink); }
 }
 .brand-mark .wire { stroke: var(--energy); }
 .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.06); }
-.brand-name { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(238, 243, 251, 0.88); }
+/* Name only appears once the hero (with the big name) is scrolled away */
+.brand-name {
+  font-size: 0.95rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(238, 243, 251, 0.88); white-space: nowrap;
+  opacity: 0; transform: translateX(-6px); pointer-events: none;
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.nav.past-hero .brand-name { opacity: 1; transform: none; }
 
 .nav-links { list-style: none; display: flex; gap: clamp(14px, 2vw, 30px); }
 .nav-links a { position: relative; font-size: 0.88rem; color: var(--muted); transition: color 0.25s; white-space: nowrap; }
@@ -175,7 +181,8 @@ main { position: relative; z-index: 2; }
   font-family: var(--mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
   color: #120c04; background: var(--sun); padding: 4px 9px; border-radius: 999px;
 }
-.hero-role { color: var(--muted); font-weight: 400; }
+.hero-role { color: #c9d3e3; font-weight: 400; }
+.hero-name, .hero-title, .hero-sub { text-shadow: 0 1px 18px rgba(3, 6, 14, 0.55), 0 1px 2px rgba(3, 6, 14, 0.4); }
 
 .hero-name { margin-top: 26px; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
 .hero-title { margin: 8px 0 24px; font-size: clamp(2.2rem, 4.3vw, 3.9rem); text-wrap: balance; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; }
